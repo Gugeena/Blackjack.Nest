@@ -35,6 +35,9 @@ public class EventController
     @Autowired
     private ParlayService parlayService;
 
+    @Value("${API_KEY}")
+    private String apiKey;
+
     public EventController(RestClient restClient)
     {
         this.restClient = restClient;
@@ -49,7 +52,7 @@ public class EventController
 
         EventSummaryRequest eventSummaryResponse = restClient.get()
                 .uri(upComingEP)
-                .header("x-api-key", "cito_36082cadcd41bc5a3eb5dbc73a5ad0f224522af9fe36d6904a2d66d848e7a716")
+                .header("x-api-key", apiKey)
                 .retrieve()
                 .body(EventSummaryRequest.class);
 
@@ -181,6 +184,14 @@ public class EventController
                 .body(Map.of(
                         "error", "error occured"
                 ));
+        }
+
+        if(amount <= 0)
+        {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                    .body(Map.of(
+                            "error", "invalid funds"
+                    ));
         }
 
         BigInteger amountBet = new BigInteger(amount);
