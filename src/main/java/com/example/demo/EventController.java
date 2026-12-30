@@ -186,15 +186,15 @@ public class EventController
                 ));
         }
 
-        if(amount <= 0)
+        BigInteger amountBet = new BigInteger(amount);
+
+        if(amountBet.compareTo(BigInteger.ZERO) <= 0))
         {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST)
                     .body(Map.of(
                             "error", "invalid funds"
                     ));
         }
-
-        BigInteger amountBet = new BigInteger(amount);
 
         if(amountBet.compareTo(appUser.getMedals()) > 0)
         {
